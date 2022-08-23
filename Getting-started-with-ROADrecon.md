@@ -60,7 +60,7 @@ roadrecon auth --prt-cookie COOKIE_FROM_ROADTOKEN_GOES_HERE
 ```
 
 ### Using a stolen PRT from mimikatz
-You can also use a stolen PRT that you extracted from LSASS memory using mimikatz. The background is described [in this blog](https://dirkjanm.io/digging-further-into-the-primary-refresh-token/). You can get the PRT itself with `sekurlsa::cloudap`, and then decrypt the encrypted session key (ProofOfPossesionKey) with `dpapi::cloudapkd /keyvalue:KeyValue_of_ProofOfPossesionKey /unprotect" in SYSTEM context, which will give you the plain session key (called Clear key in mimikatz) if there is no TPM protection present. If there is TPM protection you cannot steal the PRT but only derive keys on-demand (use the SSO flow above for the PRT cookie). To use the PRT with roadrecon, you can use the authentication module with the `--prt` and `--prt-sessionkey`:
+You can also use a stolen PRT that you extracted from LSASS memory using mimikatz. The background is described [in this blog](https://dirkjanm.io/digging-further-into-the-primary-refresh-token/). You can get the PRT itself with `sekurlsa::cloudap`, and then decrypt the encrypted session key (ProofOfPossesionKey) with `dpapi::cloudapkd /keyvalue:KeyValue_of_ProofOfPossesionKey /unprotect` in SYSTEM context, which will give you the plain session key (called Clear key in mimikatz) if there is no TPM protection present. If there is TPM protection you cannot steal the PRT but only derive keys on-demand (use the SSO flow above for the PRT cookie). To use the PRT with roadrecon, you can use the authentication module with the `--prt` and `--prt-sessionkey`:
 
 ```
 roadrecon auth --prt 0.AXQAj_KHYn9PIkOW<snip>EZVMTmYw8MfeZ7pc --prt-sessionkey 22d31fd0117cbb6a7de<snip>beb0c5cf029a7f63
