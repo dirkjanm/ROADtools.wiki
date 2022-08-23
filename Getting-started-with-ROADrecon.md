@@ -60,13 +60,19 @@ roadrecon auth --prt-cookie COOKIE_FROM_ROADTOKEN_GOES_HERE
 ```
 
 ### Using a stolen PRT from mimikatz
-You can also use a stolen PRT that you extracted from LSASS memory using mimikatz. This process, the reasoning and the required parameters are described [in this blog](https://dirkjanm.io/digging-further-into-the-primary-refresh-token/).
+You can also use a stolen PRT that you extracted from LSASS memory using mimikatz. The background is described [in this blog](https://dirkjanm.io/digging-further-into-the-primary-refresh-token/). You can get the PRT itself with `sekurlsa::cloudap`, and then decrypt the encrypted session key (ProofOfPossesionKey) with `dpapi::cloudapkd /keyvalue:KeyValue_of_ProofOfPossesionKey /unprotect" in SYSTEM context, which will give you the plain session key (called Clear key in mimikatz) if there is no TPM protection present. If there is TPM protection you cannot steal the PRT but only derive keys on-demand (use the SSO flow above for the PRT cookie). To use the PRT with roadrecon, you can use the authentication module with the `--prt` and `--prt-sessionkey`:
+
+```
+roadrecon auth --prt 0.AXQAj_KHYn9PIkOW<snip>EZVMTmYw8MfeZ7pc --prt-sessionkey 22d31fd0117cbb6a7de<snip>beb0c5cf029a7f63
+```
 
 ### Direct access/refresh token
 If you want to authenticate with an access token or a refresh token of the Azure AD Graph directly, you can supply those with the `--access-token` or `--refresh-token` manually. You should take care using this method that the tokens belong to the correct application. Additionally, Access Tokens are by default only valid for one hour. This means that if you will collect data later on in a larger tenant, there is a good chance the token will already be expired before data collection is complete.
 
 ## Data gathering
 After the authentication is complete, the resulting access and refresh tokens will be written to `.roadtools_auth`. You can now run the `roadrecon gather` command which will collect all the data. This may take a while in larger environments. Sometimes messages may pop up regarding references it cannot find. This does not mean that data collection was unsuccessful, it simply means that not all references could be resolved so some object relationships may be incomplete.
+
+If you want to collect MFA information, make sure you have an account with a privileged Azure AD role (such as Global Reader / Security Reader or above) and use the `--mfa` flag. In smaller tenants it may work without this flag.
 
 ## Using the data
 After the data has been collected, it all resides in the database (file) that was created. By default this will be `roadrecon.db`. To explore this data, you can launch the GUI with `roadrecon gui`. Alternatively you can launch a plugin to process the data, you can list the plugins and request their options with the `-h` switch:
