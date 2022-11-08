@@ -4,11 +4,11 @@ Prerequisites:
 * Installed "Windows accounts" extension <https://chrome.google.com/webstore/detail/windows-accounts/ppnbnpeolgkicgegkbkbjmhlideopiji?hl=nl>
 * Windows VM with admin privileges
 * A stolen or requested primary refresh token in the format roadtx can handle (`roadtx.prt`)
-* The files from the [browsercore]() directory in ROADtools
+* The files from the [browsercore](https://github.com/dirkjanm/ROADtools/tree/master/browsercore) directory in ROADtools
 * Python installed (use the downloadable installer, not the windows store one)
 
 # Configuring the PRT
-In this case I'm setting things up in the `c:\browsercore\` directory. You should copy the files from the [browsercore]() directory in ROADtools to here (the manifest.json and browsercore.py itself).
+In this case I'm setting things up in the `c:\browsercore\` directory. You should copy the files from the [browsercore](https://github.com/dirkjanm/ROADtools/tree/master/browsercore) directory in ROADtools to here (the manifest.json and browsercore.py itself).
 
 First install roadlib. Make sure it's the latest version:
 
@@ -35,4 +35,4 @@ On recent Windows versions, this key is owned by TrustedInstaller, so you have t
 
 ![image](https://user-images.githubusercontent.com/1773762/200658739-428eb01a-a916-43a1-ba4b-a6e560759320.png)
 
-If you restart chrome, SSO should work. Sometimes you need to enter the username of the account first, or perform a sign-in/sign-out with a different user.
+If you restart chrome, SSO should work. Sometimes you need to enter the username of the account first, or perform a sign-in/sign-out with a different user. If it does not work, try clearing the cookies for `login.microsoftonline.com`.
