@@ -31,6 +31,14 @@ Use a refresh token to request a token for the Microsoft Graph
 roadtx gettokens --refresh-token <token> -r msgraph
 ```
 
+## Authentication with refresh tokens
+When using a refresh token to authenticate, you should ensure that the client ID used to refresh the token is identical to the client the token was issued to, or the request will fail. An exception to this is when you are using a FOCI client, which support refreshing tokens with different client IDs to obtain different access scopes. A list of client IDs and their scopes can be found [here](https://github.com/secureworks/family-of-client-ids-research). Example of authentication using one client and refreshing using a different client:
+
+```
+roadtx gettokens -u user@iminyour.cloud -p mypassword -c azcli
+roadtx gettokens --refresh-token file -c msteams
+```
+
 # Devices
 roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can also store them in pfx format to use them with other tools.
 
