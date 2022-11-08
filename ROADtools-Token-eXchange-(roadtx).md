@@ -122,3 +122,36 @@ Use the Microsoft Teams client ID, request tokens for Microsoft Graph
 ```
 raodtx prtauth -c msteams -r msgraph
 ```
+
+# Selenium based authentication
+Selenium based authentication controls a browser window and optionally the raw HTTP requests to autofill and inject credentials, MFA OTPs and PRTs. It requires you to have the [geckodriver](https://github.com/mozilla/geckodriver/releases) in your PATH, in your current directory, or in the location specified with `--driver-path`/`-d`.
+
+Most Selenium based commands can automatically grab tokens, this is the default mode of operation. The operation relies on a client ID and resource being specified. It assumes you are using a public client, so it will try to grab the token by redirecting to one of the native authentication redirect URLs.
+
+It is also possible to operate the Selenium based authentication on an automated flow which simply browses websites and logs in when it first encounters the Microsoft logon page. To trigger this mode, use the `-url` parameter and specify a custom URL to start browsing. You can combine this with the `--keep-open` parameter to disable the default timeout (120 seconds) that the script will wait to capture a token.
+
+# Interactive authentication
+This is the simplest mode, perform interactive authentication, optionally autofilling username specified with `-u` and password specified with `-p`. Any MFA will have to be satisfied by hand.
+
+```
+roadtx interactiveauth -u myuser@mytenant.com -p password
+```
+
+# KeePass based authentication
+Several modules support support loading credentials from a KeePass file (kdbx) or a KeePass XML export. This file can hold multiple identities, optionally with MFA TOTP seeds to automate doing Multi Factor Auth. For setting up accounts, see FIXME page on this wiki. Each entry should have the username in userprincipalname format (user@tenantdomain), and can optionally have an advanced property called `otp` which is the TOTP seed.
+
+Note that roadtx only supports KeePass 2.0 (kdbx v3 format) files, with AES encryption and AES-KDF key transformation. If the tool complains about the database being too new, export it as v2.34 old format.
+
+To authenticate with an identity from a KeePass file, either name the keepass file as `roadtx.kdbx`, or specify the file path with `-kp`. You can specify the password via the `KPPASS` environment variable, or with the `-kpp` command line flag. If it is a plain xml, no password is needed.
+
+Examples:
+
+Regular authentication
+```
+roadtx keepassauth -c msteams -u myuser@mytenant.com -kp accounts.kdbx -kpp keepassfilepassword
+```
+
+Keep the browser window open, browse to the myaccount page.
+```
+roadtx keepassauth -url https://myaccount.microsoft.com --keep-open -u myuser@mytenant.com -kp accounts.kdbx -kpp keepassfilepassword
+```
