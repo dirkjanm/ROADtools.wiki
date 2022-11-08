@@ -17,7 +17,7 @@ The `gettokens` or `auth` module can be used to request access tokens and/or ref
 
 You will likely use this as initial authentication method before calling the other `roadtx` functions, and it is a useful tool to work with refresh tokens. See the [ROADrecon documentation](https://github.com/dirkjanm/ROADtools/wiki/Getting-started-with-ROADrecon#authentication) for examples of what you can use in this module.
 
-Examples:
+**Examples**:
 
 Request tokens for AAD Graph with a username and password
 
@@ -106,7 +106,7 @@ optional arguments:
   --tokens-stdout       Do not store tokens on disk, pipe to stdout instead
 ```
 
-Examples:
+**Examples**:
 
 Request access/refresh tokens to Azure AD graph with Azure AD PowerShell client ID (default client and resource)
 ```
@@ -130,21 +130,21 @@ Most Selenium based commands can automatically grab tokens, this is the default 
 
 It is also possible to operate the Selenium based authentication on an automated flow which simply browses websites and logs in when it first encounters the Microsoft logon page. To trigger this mode, use the `-url` parameter and specify a custom URL to start browsing. You can combine this with the `--keep-open` parameter to disable the default timeout (120 seconds) that the script will wait to capture a token.
 
-# Interactive authentication
+## Interactive authentication
 This is the simplest mode, perform interactive authentication, optionally autofilling username specified with `-u` and password specified with `-p`. Any MFA will have to be satisfied by hand.
 
 ```
 roadtx interactiveauth -u myuser@mytenant.com -p password
 ```
 
-# KeePass based authentication
+## KeePass based authentication
 Several modules support support loading credentials from a KeePass file (kdbx) or a KeePass XML export. This file can hold multiple identities, optionally with MFA TOTP seeds to automate doing Multi Factor Auth. For setting up accounts, see FIXME page on this wiki. Each entry should have the username in userprincipalname format (user@tenantdomain), and can optionally have an advanced property called `otp` which is the TOTP seed.
 
 Note that roadtx only supports KeePass 2.0 (kdbx v3 format) files, with AES encryption and AES-KDF key transformation. If the tool complains about the database being too new, export it as v2.34 old format.
 
 To authenticate with an identity from a KeePass file, either name the keepass file as `roadtx.kdbx`, or specify the file path with `-kp`. You can specify the password via the `KPPASS` environment variable, or with the `-kpp` command line flag. If it is a plain xml, no password is needed.
 
-Examples:
+**Examples**:
 
 Regular authentication
 ```
@@ -155,3 +155,32 @@ Keep the browser window open, browse to the myaccount page.
 ```
 roadtx keepassauth -url https://myaccount.microsoft.com --keep-open -u myuser@mytenant.com -kp accounts.kdbx -kpp keepassfilepassword
 ```
+
+## Interactive authentication with automatic PRT injection
+The `browserprtauth` module makes it easy to perform browser based authentication with a PRT from disk or the commandline. The functioning is identical to the interactive authentication, but this module also intercepts requests made to login.microsoftonline.com and automatically injects the PRT cookie to authenticate using the PRT. If the PRT does not have an MFA claim you may still be prompted for MFA, but otherwise the authentication should be fully transparent. You can use the `-url` parameter to initiate browsing to an Azure AD authentication connected resource, any redirect to the login page will use SSO with the PRT. This module always pretends to be the Edge browser. If you do not specify a URL, it will use the PRT to perform browser based authentication to the specified resource with the specified client ID.
+
+You can also use this (or any other PRT based module) with a stolen PRT that you obtained by running mimikatz. See [this blog post](https://dirkjanm.io/digging-further-into-the-primary-refresh-token/) for details or [this post on roadtx](https://dirkjanm.io/introducing-roadtools-token-exchange-roadtx/) for examples.
+
+```
+roadtx browserprtauth -url https://office.com
+```
+
+## Using a PRT to transfer device compliance claims to sessions with other users
+You can also use a PRT to add "device authentication" to another user's credentials. An example would be a stolen PRT for user A that originated from a compliant device, that you can use on your attacker device with the credentials of user B, to pass conditional access policies that require a certain device state.
+
+The `browserprtinject` module does this, using the PRT to augment the sign-in of a different user. The credentials of the user you are authenticating can be specified on the command line or sourced from a KeePass as described above.
+
+**Example**:
+```
+roadtx browserprtinject -u newlowpriv@iminyour.cloud -r msgraph -c msteams
+```
+
+## Enriching a PRT with MFA claim
+A PRT that was requested with a username + password combination does not have an MFA claim, and will not give tokens with an MFA claim when used. You can enrich this PRT by performing MFA and requesting a special refresh token. The `prtenrich` module requests this special refresh token. You can use KeePass backed credentials to automate the MFA prompt.
+
+```
+roadtx prtenrich -u newlowpriv@iminyour.cloud
+Got refresh token. Can be used to request prt with roadtx prt -r <refreshtoken>
+```
+
+The resulting refresh token can be used with device credentials to request a PRT with MFA claim:
