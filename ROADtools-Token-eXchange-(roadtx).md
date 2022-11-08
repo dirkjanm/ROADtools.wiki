@@ -140,7 +140,7 @@ roadtx interactiveauth -u myuser@mytenant.com -p password
 ```
 
 ## KeePass based authentication
-Several modules support support loading credentials from a KeePass file (kdbx) or a KeePass XML export. This file can hold multiple identities, optionally with MFA TOTP seeds to automate doing Multi Factor Auth. For setting up accounts, see FIXME page on this wiki. Each entry should have the username in userprincipalname format (user@tenantdomain), and can optionally have an advanced property called `otp` which is the TOTP seed.
+Several modules support support loading credentials from a KeePass file (kdbx) or a KeePass XML export. This file can hold multiple identities, optionally with MFA TOTP seeds to automate doing Multi Factor Auth. For setting up accounts, see [this](https://github.com/dirkjanm/ROADtools/wiki/Setting-up-identities-in-a-KeePass-file-for-use-with-roadtx) page on this wiki. Each entry should have the username in userprincipalname format (user@tenantdomain), and can optionally have an advanced property called `otp` which is the TOTP seed.
 
 Note that roadtx only supports KeePass 2.0 (kdbx v3 format) files, with AES encryption and AES-KDF key transformation. If the tool complains about the database being too new, export it as v2.34 old format.
 
