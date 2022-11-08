@@ -187,3 +187,34 @@ The resulting refresh token can be used with device credentials to request a PRT
 ```
 roadtx prt -r <refreshtoken> -c blogdevice.pem -k blogdevice.key
 ```
+
+# Other roadtx commands
+## roadtx describe
+The describe command can be used to describe an access token, either read from stdin (default), or from the command line if the token is specified with `-t <token>`. For colours, I recommend piping the output to a tool such as [jq](https://stedolan.github.io/jq/). This tool also supports reading access tokens from `.roadtools_auth` files.
+
+```
+roadtx describe < .roadtools_auth | jq .
+{
+  "alg": "RS256",
+  "kid": "2ZQpJ3UpbjAYXYGaXEJl8lV0TOI",
+  "nonce": "8EBrQwUJKjliF8E3nca7GJwQe2Uqq6Hde9B7xDV_zgw",
+  "typ": "JWT",
+  "x5t": "2ZQpJ3UpbjAYXYGaXEJl8lV0TOI"
+}
+{
+  "acct": 0,
+  "acr": "1",
+<cut>
+```
+
+## roadtx decrypt
+The decrypt command can decrypt JWE tokens (JSON Web Encryption) using the session key or the transport key of a device.
+
+## roadtx codeauth
+This command exchanges an authorization code for an access / refresh token. This is essentially a helper method for the [code grant flow](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow), the most common flow in OAuth2 authentication in Azure AD.
+
+## roadtx listaliases
+Lists all the aliases for client IDs and resource URLs.
+
+## roadtx getotp
+Gets the current OTP code (6 digits) given an TOTP seed, or an identity in a KeePass file with `otp` property set. Useful for MFA if you are not using autofill or it does not work for some reason.
