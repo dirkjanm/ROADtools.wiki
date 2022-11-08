@@ -27,3 +27,16 @@ In the next step, select "can't scan image" to obtain the TOTP secret.
 The secret should be added as an extra property in KeePass called `otp`:
 ![image](https://user-images.githubusercontent.com/1773762/200654700-54f4306c-90ca-4816-83b9-7204721edf65.png)
 
+You can now click next. To test the secret, use the `roadtx getotp` command with your secret:
+
+```
+roadtx getotp -s secret
+```
+
+You can fill in this code in the confirmation tab.
+
+For the best result, make sure to set the Authentication app as primary method in your account (preferably the only method!).
+
+![image](https://user-images.githubusercontent.com/1773762/200655288-9071d0c8-f8cb-4cd3-b91e-96e601cd388c.png)
+
+You should now be able to use the roadtx commands with the keepass database and automatic MFA.
