@@ -41,7 +41,84 @@ roadtx gettokens --refresh-token <token> -c msteams
 In the above example you can also use the word `file` as argument to `--refresh-token`, which will make it read the refresh token from the `.roadtools_auth` file where the first command saved it.
 
 # Devices
-roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can also store them in pfx format to use them with other tools.
+roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can change the file names with the command line parameters.
 
 Registering a device can be done with an access token to the **device registration service**. You can obtain such a token via one of the methods implemented in roadtx, via the `gettokens` command, using the `devicereg` resource alias with `-r devicereg`. See [authentication](#Authentication) for details. Registering a device is done with the `roadtx device` command. This reads the access token from the `.roadtools_auth` file and submits the request with a randomized name. For customization options, see `roadtx device -h`.
 
+```
+roadtx device -n blogdevice
+Saving private key to blogdevice.key
+Registering device
+Device ID: 5f138d8b-6416-448d-89ef-9b279c419943
+Saved device certificate to blogdevice.pem
+```
+
+# Primary Refresh Tokens (PRTs)
+## Requesting PRTs
+With a device identity and user credentials it is possible to request a Primary Refresh Token. There are currently 2 ways of requesting a PRT:
+
+* Via username + password
+* Via a refresh token specifically requested for this purpose (see Enriching a PRT below)
+
+```
+roadtx prt -u myuser@mytenant.com -p password --key-pem blogdevice.key --cert-pem blogdevice.pem
+```
+
+Primary Refresh tokens and their session key are saved in a `.prt` file by default (named `roadtx.prt`). You can choose a different name with the `--prt-file` or the shorter `-f` parameter. Most commands that accept a PRT also accept one that is specified via the command line with the `--prt` and `--prt-sessionkey` parameters.
+
+## Renewing
+You can renew a PRT with the `-a renew` action. This will extend the validity of the PRT with 90 days from the renew date.
+
+```
+roadtx prt -a renew
+Renewing PRT
+Saved PRT to roadtx.prt
+```
+
+## Using Primary Refresh Tokens
+You can use PRTs in multiple ways with roadtx:
+
+* Use them directly similar to how Windows deals with PRTs with `roadtx prtauth`
+* Use them interactively with a Selenium based browser window with `roadtx browserprtauth`
+* Use them via in Chrome on Windows via a BrowserCore replacement
+* Use them in an emulated SSO flow with `roadtx gettokens`
+
+If you are just looking to use default Microsoft client IDs to get tokens for various resources, the `roadtx prtauth` method is the easiest. This emulates the Web Account Manager (WAM). It will automatically load the PRT from disk from `roadtx.prt`, from the PRT file you specify with `-f` or it will use a manual PRT and session key specified with `--prt` and `--prt-sessionkey`. Similar to the `gettokens` command, this command accepts custom clients, resources and redirect URLS.
+
+```
+usage: roadtx prtauth [-h] [-c CLIENT] [-r RESOURCE] [-ru URL] [-f FILE] [--prt PRT] [--prt-sessionkey PRT_SESSIONKEY] [--tokenfile TOKENFILE] [--tokens-stdout]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c CLIENT, --client CLIENT
+                        Client ID to use when authenticating.
+  -r RESOURCE, --resource RESOURCE
+                        Resource to authenticate to. Either a full URL or alias (list with roadtx listaliases)
+  -ru URL, --redirect-url URL
+                        Custom redirect URL used when authenticating (default: ms-appx-web://Microsoft.AAD.BrokerPlugin/<clientid>)
+  -f FILE, --prt-file FILE
+                        PRT storage file (default: roadtx.prt)
+  --prt PRT             Primary Refresh Token
+  --prt-sessionkey PRT_SESSIONKEY
+                        Primary Refresh Token session key (as hex key)
+  --tokenfile TOKENFILE
+                        File to store the credentials (default: .roadtools_auth)
+  --tokens-stdout       Do not store tokens on disk, pipe to stdout instead
+```
+
+Examples:
+
+Request access/refresh tokens to Azure AD graph with Azure AD PowerShell client ID (default client and resource)
+```
+roadtx prtauth
+```
+
+Use the Azure CLI client ID and request access to Azure Resource manager (the resulting refresh token can be used with AzureHound).
+```
+roadtx prtauth -c azcli -r azrm     
+```
+
+Use the Microsoft Teams client ID, request tokens for Microsoft Graph
+```
+raodtx prtauth -c msteams -r msgraph
+```
