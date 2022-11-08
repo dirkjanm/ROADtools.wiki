@@ -36,8 +36,9 @@ When using a refresh token to authenticate, you should ensure that the client ID
 
 ```
 roadtx gettokens -u user@iminyour.cloud -p mypassword -c azcli
-roadtx gettokens --refresh-token file -c msteams
+roadtx gettokens --refresh-token <token> -c msteams
 ```
+In the above example you can also use the word `file` as argument to `--refresh-token`, which will make it read the refresh token from the `.roadtools_auth` file where the first command saved it.
 
 # Devices
 roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can also store them in pfx format to use them with other tools.
