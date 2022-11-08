@@ -184,3 +184,6 @@ Got refresh token. Can be used to request prt with roadtx prt -r <refreshtoken>
 ```
 
 The resulting refresh token can be used with device credentials to request a PRT with MFA claim:
+```
+roadtx prt -r <refreshtoken> -c blogdevice.pem -k blogdevice.key
+```
