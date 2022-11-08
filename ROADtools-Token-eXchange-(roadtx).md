@@ -10,6 +10,8 @@ It can do the following:
 * Automate sign-ins, MFA and token requesting to various resources in Azure AD by using Selenium.
 * Possibility to load credentials and MFA TOTP seeds from a KeePass database to use in automated flows.
 
+This page describes the commands and concepts. For more context, read the [roadtx release blog](https://dirkjanm.io/introducing-roadtools-token-exchange-roadtx/).
+
 # Authentication
 Authentication in the OAuth2 token flows that Azure AD uses always work with two important parts. A **client**, which is the app we are using or impersonating, and a **resource** that we are requesting access to. In many cases, the client will be the Azure AD PowerShell module, the Azure CLI, or a client such as Teams when dealing with Microsoft 365 services. The resource is where the data is stored that we want to access. For internal Azure AD operations, this will be the Azure AD Graph or the Microsoft Graph. Clients are identified by a GUID, and resources by a GUID or a URL, but in `roadtx` you can also use one of the built-in aliases that will automatically translate to the right GUID/URL. You can list them with `roadtx listaliases`. These aliases work in any command requiring a client or resource parameter.
 
