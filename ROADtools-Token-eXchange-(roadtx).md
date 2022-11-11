@@ -55,6 +55,13 @@ Device ID: 5f138d8b-6416-448d-89ef-9b279c419943
 Saved device certificate to blogdevice.pem
 ```
 
+## Deleting a device
+It is possible to delete a device in Azure AD using the device certificate and private key:
+
+```
+roadtx device -a delete -c blogdevice.pem -k blogdevice.key
+```
+
 # Primary Refresh Tokens (PRTs)
 ## Requesting PRTs
 With a device identity and user credentials it is possible to request a Primary Refresh Token. There are currently 2 ways of requesting a PRT:
