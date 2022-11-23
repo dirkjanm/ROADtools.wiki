@@ -49,7 +49,7 @@ After you successfully logged in, the authentication flow in the app is complete
 If you have code execution on a target (or maybe even your own laptop) that is Azure AD joined/registered or Hybrid joined, you can use Single Sign On to authenticate. The reasoning behind this is described in [this blog](https://dirkjanm.io/abusing-azure-ad-sso-with-the-primary-refresh-token/). First you need to initialize the SSO flow with roadrecon and the `--prt-init` flag. This will provide you with a nonce:
 
 ```
-roadrecon.exe auth --prt-init
+roadrecon auth --prt-init
 Requested nonce from server to use with ROADtoken: AQABAAAAAAB2UyzwtQEKR7-rWbgdcBZIJ3LUNT8vP0ZW8dI8AB3zTVy1r1rTFR35qK3ds4Kfcv7FQFMTcHiL6cSofh1eODwInaebcwNsnrrQQr8n-xCFaSAA
 ```
 
