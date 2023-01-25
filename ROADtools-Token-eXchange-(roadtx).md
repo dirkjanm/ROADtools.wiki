@@ -55,6 +55,9 @@ Device ID: 5f138d8b-6416-448d-89ef-9b279c419943
 Saved device certificate to blogdevice.pem
 ```
 
+## Hybrid devices
+Devices that are joined to an on-premises Active Directory domain that is set-up in hybrid configuration can also be used with roadtx. Registration is done with the `roadtx hybriddevice` command. This command requires several parameters, among which is a certificate that is set on the corresponding computer object in Active Directory and synced to Azure AD by Azure AD Connect. Such a certificate can be generated and stored on the computer object using the [ROADtools hybrid utilities](https://github.com/dirkjanm/roadtools_hybrid) `setcert.py` script. This will also give you the SID and tenant ID that should be used with the `hybriddevice` registration command. Once the device is registered, the device credentials can be used as any other device that is joined/registered in Azure AD.
+
 ## Deleting a device
 It is possible to delete a device in Azure AD using the device certificate and private key:
 
