@@ -132,7 +132,7 @@ roadtx prtauth -c azcli -r azrm
 
 Use the Microsoft Teams client ID, request tokens for Microsoft Graph
 ```
-raodtx prtauth -c msteams -r msgraph
+roadtx prtauth -c msteams -r msgraph
 ```
 
 # Selenium based authentication
