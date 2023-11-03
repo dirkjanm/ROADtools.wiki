@@ -230,3 +230,10 @@ Lists all the aliases for client IDs and resource URLs.
 
 ## roadtx getotp
 Gets the current OTP code (6 digits) given an TOTP seed, or an identity in a KeePass file with `otp` property set. Useful for MFA if you are not using autofill or it does not work for some reason.
+
+## roadtx getscope
+The getscope / findscope command can be used to find Microsoft first party clients with specific API permissions. It also supports filtering the clients to only FOCI clients that can use each others refresh tokens with the `--foci` flag. For example, the command below lists all the client IDs you can use to get a token with the `mail.read` scope on the Microsoft Graph:
+
+```
+roadtx getscope -s https://graph.microsoft.com/mail.read
+```
