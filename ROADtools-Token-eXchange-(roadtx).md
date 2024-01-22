@@ -134,6 +134,8 @@ Use the Microsoft Teams client ID, request tokens for Microsoft Graph
 ```
 roadtx prtauth -c msteams -r msgraph
 ```
+## Creating PRT cookies for external use with prtcookie command
+The prtcookie command takes a Primary Refresh Token and session key from either a `.prt` file or from the command line, and prints the PRT cookie that roadtx would use in browser based PRT authentication flows. It allows you to use the PRT cookie in for example an external browser, but only as long as the PRT cookie is valid (typically 5 minutes).
 
 # Selenium based authentication
 Selenium based authentication controls a browser window and optionally the raw HTTP requests to autofill and inject credentials, MFA OTPs and PRTs. It requires you to have the [geckodriver](https://github.com/mozilla/geckodriver/releases) in your PATH, in your current directory, or in the location specified with `--driver-path`/`-d`.
