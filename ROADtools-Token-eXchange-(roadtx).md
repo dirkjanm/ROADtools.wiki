@@ -213,7 +213,7 @@ roadtx prt -r <refreshtoken> -c blogdevice.pem -k blogdevice.key
 
 # Other roadtx commands
 ## roadtx describe
-The describe command can be used to describe an access token, either read from stdin (default), or from the command line if the token is specified with `-t <token>`. For colours, I recommend piping the output to a tool such as [jq](https://stedolan.github.io/jq/). This tool also supports reading access tokens from `.roadtools_auth` files.
+The describe command can be used to describe an access token, either read from the `.roadtools_auth` file (default), from stdin (automatic if you pipe data into the command), or from the command line if the token is specified with `-t <token>`. For colours, I recommend piping the output to a tool such as [jq](https://stedolan.github.io/jq/). This tool also supports reading access tokens from `.roadtools_auth` files.
 
 ```
 roadtx describe < .roadtools_auth | jq .
