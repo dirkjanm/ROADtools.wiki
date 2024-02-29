@@ -13,7 +13,16 @@ It can do the following:
 This page describes the commands and concepts. For more context, read the [roadtx release blog](https://dirkjanm.io/introducing-roadtools-token-exchange-roadtx/).
 
 # Authentication
-Authentication in the OAuth2 token flows that Azure AD uses always work with two important parts. A **client**, which is the app we are using or impersonating, and a **resource** that we are requesting access to. In many cases, the client will be the Azure AD PowerShell module, the Azure CLI, or a client such as Teams when dealing with Microsoft 365 services. The resource is where the data is stored that we want to access. For internal Azure AD operations, this will be the Azure AD Graph or the Microsoft Graph. Clients are identified by a GUID, and resources by a GUID or a URL, but in `roadtx` you can also use one of the built-in aliases that will automatically translate to the right GUID/URL. You can list them with `roadtx listaliases`. These aliases work in any command requiring a client or resource parameter.
+Authentication in the OAuth2 token flows that Azure AD uses always work with two important parts. A **client**, specified with `-c` or `--client`, which is the app we are using or impersonating, and a **resource**, specified with `-r` or `--resource` that we are requesting access to. In many cases, the client will be the Azure AD PowerShell module, the Azure CLI, or a client such as Teams when dealing with Microsoft 365 services. The resource is where the data is stored that we want to access. For internal Azure AD operations, this will be the Azure AD Graph or the Microsoft Graph. Clients are identified by a GUID, and resources by a GUID or a URL, but in `roadtx` you can also use one of the built-in aliases that will automatically translate to the right GUID/URL. You can list them with `roadtx listaliases`. These aliases work in any command requiring a client or resource parameter.
+
+For example:
+
+```
+roadtx gettokens -u myuser@mytenant -p mypassword -c msteams -r msgraph
+roadtx interactiveauth -c msteams -r https://graph.microsoft.com
+```
+
+**Important**: if you do not specify a client or resource, it will default to the client ID of the Azure AD PowerShell module and the resource Azure AD graph (`graph.windows.net`). So if you want to have a token for the Microsoft Graph instead, you always have to specify it or you will get an "invalid audience" error when using the token.
 
 The `gettokens` or `auth` module can be used to request access tokens and/or refresh tokens for various services. It uses the authentication options offered by `roadlib`, so while it is flexible it is not designed to work seamlessly with `.prt` files from disk or device credentials. 
 
@@ -27,7 +36,7 @@ Request tokens for AAD Graph with a username and password
 roadtx gettokens -u user@iminyour.cloud -p mypassword -r aadgraph
 ```
 
-Use a refresh token to request a token for the Microsoft Graph
+Use a refresh token to request a token for the Microsoft Graph:
 
 ```
 roadtx gettokens --refresh-token <token> -r msgraph
