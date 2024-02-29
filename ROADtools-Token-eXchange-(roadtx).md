@@ -43,7 +43,7 @@ roadtx gettokens --refresh-token <token> -r msgraph
 ```
 
 ## Authentication with refresh tokens
-When using a refresh token to authenticate, you should ensure that the client ID used to refresh the token is identical to the client the token was issued to, or the request will fail. An exception to this is when you are using a FOCI client, which support refreshing tokens with different client IDs to obtain different access scopes. A list of client IDs and their scopes can be found [here](https://github.com/secureworks/family-of-client-ids-research). Example of authentication using one client and refreshing using a different client:
+When using a refresh token to authenticate, you should ensure that the client ID used to refresh the token is identical to the client the token was issued to, or the request will fail. An exception to this is when you are using a FOCI client, which support refreshing tokens with different client IDs to obtain different access scopes. A list of client IDs and their scopes can be found [here](https://github.com/secureworks/family-of-client-ids-research). You can also use `roadtx findscope` to find a client with the desired scope (this command is explained below). Example of authentication using one client and refreshing using a different client:
 
 ```
 roadtx gettokens -u user@iminyour.cloud -p mypassword -c azcli
