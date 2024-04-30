@@ -9,6 +9,7 @@ It can do the following:
 * Add SSO capabilities to Chrome via the Windows 10 accounts plugin and a custom browsercore implementation.
 * Automate sign-ins, MFA and token requesting to various resources in Azure AD by using Selenium.
 * Possibility to load credentials and MFA TOTP seeds from a KeePass database to use in automated flows.
+* Provision and use Windows Hello for Business keys.
 
 This page describes the commands and concepts. For more context, read the [roadtx release blog](https://dirkjanm.io/introducing-roadtools-token-exchange-roadtx/).
 
