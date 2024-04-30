@@ -76,10 +76,11 @@ roadtx device -a delete -c blogdevice.pem -k blogdevice.key
 
 # Primary Refresh Tokens (PRTs)
 ## Requesting PRTs
-With a device identity and user credentials it is possible to request a Primary Refresh Token. There are currently 2 ways of requesting a PRT:
+With a device identity and user credentials it is possible to request a Primary Refresh Token. There are currently 3 ways of requesting a PRT:
 
 * Via username + password
-* Via a refresh token specifically requested for this purpose (see Enriching a PRT below)
+* Via a refresh token specifically requested for this purpose (see Enriching a PRT below), or a refresh token from the broker client ID (see [here](https://dirkjanm.io/phishing-for-microsoft-entra-primary-refresh-tokens/) for context).
+* Via a Windows Hello key that was added to the account.
 
 ```
 roadtx prt -u myuser@mytenant.com -p password --key-pem blogdevice.key --cert-pem blogdevice.pem
