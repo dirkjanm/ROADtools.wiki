@@ -52,6 +52,18 @@ roadtx gettokens --refresh-token <token> -c msteams
 ```
 In the above example you can also use the word `file` as argument to `--refresh-token`, which will make it read the refresh token from the `.roadtools_auth` file where the first command saved it.
 
+## Using refresh tokens with the `refreshtokento` command
+While you can use the `gettokens` command to use refresh tokens, this command requires you that you specify all parameters manually. If you already have a `.roadtools_auth` file, for example from a previous `gettokens` command, you can also use the `refreshtokento` command. This will use the refresh token cached in the `.roadtools_auth` file, and automatically takes the client ID from there as well. This means that we can use this command to switch between different resources or scopes without having to specify the refresh token or client ID manually. We can still change the client ID in case of a FOCI refresh token. Examples (assumes that you already have a valid refresh token in the `.roadtools_auth` file):
+
+```
+roadtx refreshtokento -r msgraph
+roadtx refreshtokento -s https://graph.microsoft.com/.default
+roadtx refreshtokento -c msteams -r msgraph
+```
+
+# Continuous Access Evaluation
+roadtx also supports Continuous Access Evaluation tokens. To request them, you have to specify the `--cae` flag with the command. Not all commands support this yet. Also, this only works if you use the `--scope` parameter (which triggers the `v2.0` endpoint), not if you use the `-r` or `--resource` parameter, which is the default). You can validate that the resulting token is CAE aware by using `roadtx describe` and looking for the `"xms_cc":["cp1"],` claim in the token. These tokens may be valid for 26 hours instead of only 1-1.5 hours, but they can be revoked at any time and could be blocked if used from a different IP address than the IP they were issued to.
+
 # Devices
 roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can change the file names with the command line parameters.
 
