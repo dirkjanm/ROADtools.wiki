@@ -225,6 +225,9 @@ The resulting refresh token can be used with device credentials to request a PRT
 roadtx prt -r <refreshtoken> -c blogdevice.pem -k blogdevice.key
 ```
 
+## roadtx owalogin
+Given an access token that is valid for `https://outlook.office.com`, roadtx will spawn a Selenium browser window that will be used to authenticate to Outlook Web Access, allowing you to browse the users mailbox for the validity of the token. Switching to any other application will trigger a login since we only have an OWA token. While authenticating to web applications is normally not possible, for OWA it works because of some interesting token handling. This is probably because the new Outlook client is essentially embedding the same interface. Not all tokens for OWA work with this, the `msteams` client ID is known to work with this technique. This command is essentially an implementation of the research from [Lares](https://labs.lares.com/owa-cap-bypass/).
+
 # Other roadtx commands
 ## roadtx describe
 The describe command can be used to describe an access token, either read from the `.roadtools_auth` file (default), from stdin (automatic if you pipe data into the command), or from the command line if the token is specified with `-t <token>`. For colours, I recommend piping the output to a tool such as [jq](https://stedolan.github.io/jq/). This tool also supports reading access tokens from `.roadtools_auth` files.
