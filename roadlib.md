@@ -78,10 +78,10 @@ from roadtools.roadlib.auth import Authentication
 # Initialize authentication
 auth = Authentication(username='user@example.com', password='password', tenant='tenant_id')
 auth.set_client_id('your_client_id')
-auth.set_resource_uri('https://graph.microsoft.com')
+auth.set_scope('https://graph.microsoft.com/.default')
 
 # Authenticate using username and password
-tokens = auth.authenticate_username_password_native()
+tokens = auth.authenticate_username_password_native_v2()
 print(tokens)
 ```
 
@@ -93,10 +93,10 @@ from roadtools.roadlib.auth import Authentication
 # Initialize authentication
 auth = Authentication(client_id='client_id', tenant='tenant_id')
 auth.set_client_id('your_client_id')
-auth.set_resource_uri('https://graph.microsoft.com')
+auth.set_scope('https://graph.microsoft.com/.default')
 
 # Authenticate using refresh token
-tokens = auth.authenticate_with_refresh_native(refresh_token='your_refresh_token'})
+tokens = auth.authenticate_with_refresh_native_v2(refresh_token='your_refresh_token'})
 print(tokens)
 ```
 
@@ -108,12 +108,15 @@ from roadtools.roadlib.auth import Authentication
 # Initialize authentication
 auth = Authentication(client_id='client_id', tenant='tenant_id')
 auth.set_client_id('your_client_id')
-auth.set_resource_uri('https://graph.microsoft.com')
+auth.set_scope('https://graph.microsoft.com/.default')
 
 # Authenticate using authorization code
-tokens = auth.authenticate_with_code_native('authorization_code', 'redirect_uri', client_secret='client_secret')
+tokens = auth.authenticate_with_code_native_v2('authorization_code', 'redirect_uri', client_secret='client_secret')
 print(tokens)
 ```
+
+### Device Authentication
+
 
 ### Device Authentication
 
@@ -124,11 +127,11 @@ from roadtools.roadlib.deviceauth import DeviceAuthentication
 device_auth = DeviceAuthentication()
 
 # Load device certificate
-device_auth.loadcert(pfxfile='device_cert.pfx', pfxpass='password')
+device_auth.loadcert(pemfile='device_cert.pem', privkeyfile='device_key.pem')
 
-# Register device
-access_token = 'your_access_token'
-device_auth.register_device(access_token)
+# Request a PRT using username and password
+prtdata = device_auth.get_prt_with_password(username='user@example.com', password='password')
+print(prtdata)
 ```
 
 ## Modules
