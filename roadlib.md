@@ -51,9 +51,9 @@ To use ROADlib in your project, you can import it and start interacting with Ent
 
 ### Authentication Examples
 Most functions have multiple variants:
-* The regular function, eg `authenticate_device_code()`, which serves as a backwards compatibility wrapper from pre 1.0.0 versions of roadlib.
+* The regular function, eg `authenticate_device_code()`, which serves as a backwards compatibility wrapper from pre-1.0.0 versions of roadlib.
 * The `_native` function, which is the actual native roadlib implementation of an authentication feature, using the v1 version of the Microsoft Identity Platform and use the `resource` parameter to specify what tokens it wants.
-* The `_native_v2` function, which will use the v2 version of the Microsoft Identity Platform. This version uses the `scope` parameter instead of the `resource` parameter.
+* The `_native_v2` function, which will use the v2 version of the Microsoft Identity Platform. This version uses the `scope` parameter instead of the `resource` parameter. If unsure which one to use, pick this one as it's the most modern version that supports all capabilities (such as CAE).
 
 #### Device Code Flow
 
@@ -172,18 +172,24 @@ This module provides the `Authentication` class which includes various methods f
 - `gen_pkce_secret(self)`: Generate a secret for PKCE.
 - `get_pkce_challenge(self)`: Get PKCE challenge (sha256 hash) of the generated secret.
 
+
 ##### Authentication Flows
 
 - `authenticate_device_code(self)`: Authenticate the end-user using device auth.
 - `authenticate_device_code_native(self, additionaldata=None, returnreply=False)`: Authenticate with device code flow (native version).
+- `authenticate_device_code_native_v2(self, additionaldata=None, returnreply=False)`: Authenticate with device code flow (v2 native version).
 - `authenticate_username_password(self)`: Authenticate using user with username and password.
 - `authenticate_username_password_native(self, client_secret=None, additionaldata=None, returnreply=False)`: Authenticate using user with username and password (native version).
+- `authenticate_username_password_native_v2(self, client_secret=None, additionaldata=None, returnreply=False)`: Authenticate using user with username and password (v2 native version).
 - `authenticate_as_app(self)`: Authenticate with an APP id + secret (password credentials assigned to app or service principal).
 - `authenticate_as_app_native(self, client_secret=None, assertion=None, additionaldata=None, returnreply=False)`: Authenticate with an APP id + secret (native version).
+- `authenticate_as_app_native_v2(self, client_secret=None, assertion=None, additionaldata=None, returnreply=False)`: Authenticate with an APP id + secret (v2 native version).
 - `authenticate_with_refresh(self, oldtokendata)`: Authenticate with a refresh token, refreshes the refresh token and obtains an access token.
 - `authenticate_with_refresh_native(self, refresh_token, client_secret=None, additionaldata=None, returnreply=False)`: Authenticate with a refresh token plus optional secret in case of a non-public app (native version).
+- `authenticate_with_refresh_native_v2(self, refresh_token, client_secret=None, additionaldata=None, returnreply=False)`: Authenticate with a refresh token plus optional secret in case of a non-public app (v2 native version).
 - `authenticate_with_code(self, code, redirurl, client_secret=None)`: Authenticate with a code plus optional secret in case of a non-public app.
 - `authenticate_with_code_native(self, code, redirurl, client_secret=None, pkce_secret=None, additionaldata=None, returnreply=False)`: Authenticate with a code plus optional secret in case of a non-public app (native version).
+- `authenticate_with_code_native_v2(self, code, redirurl, client_secret=None, pkce_secret=None, additionaldata=None, returnreply=False)`: Authenticate with a code plus optional secret in case of a non-public app (v2 native version).
 
 ##### Advanced Authentication / helper functions
 
