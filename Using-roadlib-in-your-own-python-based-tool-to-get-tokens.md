@@ -14,7 +14,7 @@ This example demonstrates how to use `argparse` along with the `get_sub_argparse
 
 ### Code
 
-```
+```python
 import argparse
 from roadtools.roadlib.auth import Authentication
 
