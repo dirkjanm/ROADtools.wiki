@@ -2,13 +2,13 @@
 
 ![PyPI version](https://img.shields.io/pypi/v/roadlib.svg)
 
-ROADlib is a library that can be used to authenticate with Entra ID or to build tools that integrate with a database containing ROADrecon data. The database model in ROADlib is automatically generated and provides a unified interface for interacting with Azure AD data.
+ROADlib is a library that can be used to authenticate with Entra ID using any official or non-official authentication flow. It is essentially the core token logic behind `roadtx`. You can also use roadlib to interact with ROADrecon data, the database model in ROADlib is automatically generated and provides a unified interface for interacting with Azure AD Graph API data.
 
 ## Features
 
 - Authenticate with Entra ID
 - Device authentication and token management
-- Support for multiple authentication flows
+- Support for many authentication flows
 
 ## Installation
 
