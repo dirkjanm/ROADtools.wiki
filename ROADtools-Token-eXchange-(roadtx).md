@@ -226,6 +226,8 @@ roadtx prt -r <refreshtoken> -c blogdevice.pem -k blogdevice.key
 ```
 
 ## Logging in to Outlook Web Access with access tokens (roadtx owalogin)
+**Note that due to changes in OWA this command currently does not work properly**
+
 Given an access token that is valid for `https://outlook.office.com`, roadtx will spawn a Selenium browser window that will be used to authenticate to Outlook Web Access, allowing you to browse the users mailbox for the validity of the token. Switching to any other application will trigger a login since we only have an OWA token. While authenticating to web applications is normally not possible, for OWA it works because of some interesting token handling. This is probably because the new Outlook client is essentially embedding the same interface. Not all tokens for OWA work with this, the `msteams` client ID is known to work with this technique. This command is essentially an implementation of the research from [Lares](https://labs.lares.com/owa-cap-bypass/).
 
 ## Logging in to SharePoint / OneDrive with access tokens (roadtx sharepointlogin)
