@@ -64,6 +64,45 @@ roadtx refreshtokento -c msteams -r msgraph
 ## Continuous Access Evaluation
 roadtx also supports Continuous Access Evaluation tokens. To request them, you have to specify the `--cae` flag with a token request command. Not all commands support this yet. Also, this only works if you use the `-s` or `--scope` parameter (which triggers the `v2.0` endpoint), not if you use the `-r` or `--resource` parameter, which is the default. You can validate that the resulting token is CAE aware by using `roadtx describe` and looking for the `"xms_cc":["cp1"],` claim in the token. These tokens may be valid for 26 hours instead of only 1-1.5 hours, but they can be revoked at any time and could be blocked if used from a different IP address than the IP they were issued to.
 
+# Application based authentication
+To authenticate using application credentials, such as passwords or certificates, use the `appauth` command. All of the application based auth command will need the following information:
+
+* Client ID `-c`
+* Tenant ID or domain to authenticate to `-t`
+* Resource `-r` or scope `-s` to request a token for.
+
+## Authenticating with a client secret
+The client secret is passed as the `password` parameter with `-p`. Examples:
+```
+roadtx appauth -c 75066883-c497-471e-94cc-32c1e9a174cf -p CLIENT_SECRET -t iminyour.cloud -r https://graph.microsoft.com
+roadtx appauth -c 75066883-c497-471e-94cc-32c1e9a174cf -p CLIENT_SECRET -t iminyour.cloud -s https://graph.microsoft.com/.default
+```
+
+## Authentication with certificates
+You can also use a certificate + private key to authenticate as an app. They can be stored as PEM files (without a password), or as a single PFX file. Examples:
+
+```
+roadtx appauth -c 00000002-0000-0ff1-ce00-000000000000 -t iminyour.cloud -s "msgraph/.default" --key-pem certpoc.key --cert-pem certpoc.pem
+roadtx appauth -c 00000002-0000-0ff1-ce00-000000000000 -t iminyour.cloud -s "https://graph.microsoft.com/.default" --cae --cert-pfx exch.pfx --pfx-pass PFXFILEPASSWORD
+```
+
+If the private key is stored in a TPM on an external system, you can also generate an assertion on that system and then pass it to roadtx with `--assertion` instead.
+
+## Authentication with federated credentials
+When using federated credentials, use the `federatedappauth` command instead. This command needs:
+
+* The certificate and private key of the federation provider.
+* The issuer URL configured in the federated credential configuration.
+* The subject configured in the federated credential.
+* The audience, if different than the default `api://AzureADTokenExchange`
+* The key ID, if different than the thumbprint of the certificate.
+
+Example:
+
+```
+roadtx rfederatedappauth -c CLIENT_ID --cert-pem roadoidc.pem --key-pem roadoidc.key --subject testappfederated -t iminyour.cloud --issuer https://roadoidcblob.blob.core.windows.net/containername -s https://graph.microsoft.com/.default --kid KEYID
+```
+
 # Devices
 roadtx can register a device in Azure AD, either as a registered or joined device. Devices are represented by their device certificate and a private key. By default, these will be stored in `devicename.pem` and `devicename.key` respectively, though you can change the file names with the command line parameters.
 
